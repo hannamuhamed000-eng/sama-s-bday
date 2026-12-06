@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كل سنة وانتي طيبة ي سمسمتى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1b1025; --plum:#2a1738; --rose:#e9a3b6; --gold:#ecd09a; --ivory:#fbf1ea; --mist:#cdb8c9;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ivory);font-family:'Tajawal',system-ui,sans-serif;font-weight:300;line-height:2;overflow-x:hidden}
+.serif{font-family:'Amiri','Noto Naskh Arabic',serif}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.25rem;position:relative;
+  background:radial-gradient(ellipse at 50% 38%,#4a2447 0%,var(--plum) 40%,var(--night) 75%)}
+.hero p{margin:0}
+.wish{font-size:clamp(1rem,3.6vw,1.3rem);color:var(--mist);letter-spacing:.02em;opacity:0;animation:in 1.6s .3s forwards}
+.name{font-family:'Amiri',serif;font-weight:700;font-size:clamp(4.2rem,22vw,9.5rem);line-height:1.25;margin:.2em 0 .1em;
+  background:linear-gradient(180deg,#fff3dc,var(--gold) 55%,#d9a96a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;animation:in 2s .9s forwards}
+.en{font-family:'Amiri',serif;font-size:clamp(1.1rem,4vw,1.5rem);color:var(--rose);opacity:0;animation:in 1.6s 1.8s forwards}
+.scroll{position:absolute;bottom:calc(1.6rem + env(safe-area-inset-bottom,0px));font-size:.9rem;color:var(--mist);opacity:0;animation:in 1.4s 2.8s forwards}
+.scroll::after{content:"";display:block;width:1px;height:38px;margin:.6rem auto 0;background:linear-gradient(var(--gold),transparent)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* letter */
+.letter{max-width:38rem;margin:0 auto;padding:5rem 1.5rem 3rem}
+.letter p{font-family:'Amiri',serif;font-size:clamp(1.2rem,4.4vw,1.45rem);line-height:2.15;margin:0 0 1.7rem;color:#f3e4dc}
+.letter p.lead{font-size:clamp(1.45rem,5.4vw,1.85rem);color:var(--gold);line-height:1.9}
+.letter p.close{color:var(--rose);font-size:clamp(1.3rem,5vw,1.65rem);margin-top:2.4rem}
+.rule{width:56px;height:1px;background:var(--gold);margin:0 auto 3rem;opacity:.7}
+
+/* gift */
+.gift{padding:4rem 1.25rem 7rem;text-align:center;background:linear-gradient(var(--night),var(--plum))}
+.gift h2{font-family:'Amiri',serif;font-weight:400;font-size:clamp(1.6rem,6vw,2.2rem);margin:0 0 .4rem;color:var(--gold)}
+.gift .hint{margin:0 0 2.4rem;color:var(--mist);font-size:1rem}
+.box{position:relative;width:168px;height:168px;margin:0 auto;border:0;background:none;cursor:pointer;padding:0;display:block;-webkit-tap-highlight-color:transparent}
+.box:focus-visible{outline:2px solid var(--gold);outline-offset:10px;border-radius:12px}
+.base,.lid{position:absolute;left:0;right:0;background:linear-gradient(135deg,#d46d8c,#a8456a)}
+.base{bottom:0;height:116px;border-radius:6px 6px 12px 12px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.lid{top:12px;height:52px;border-radius:8px;left:-8px;right:-8px;background:linear-gradient(135deg,#e58aa5,#b9506f);transform-origin:right bottom;transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .6s .5s}
+.base::before,.lid::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:22px;margin-left:-11px;background:linear-gradient(90deg,#e5c58b,var(--gold),#e5c58b)}
+.lid::after{content:"";position:absolute;top:-26px;left:50%;width:46px;height:30px;margin-left:-23px;border:7px solid var(--gold);border-radius:50% 50% 0 0}
+.box.open .lid{transform:translate(70px,-90px) rotate(24deg);opacity:0}
+.box:not(.open):hover .lid{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;scroll-behavior:auto}}
+
+.song{max-width:24rem;margin:2.6rem auto 0;padding:1.8rem 1.4rem;border:1px solid rgba(236,208,154,.4);border-radius:18px;background:rgba(255,255,255,.04);
+  display:none}
+.song.show{display:block;animation:in 1.2s forwards}
+.song .tag{font-size:.95rem;color:var(--rose);margin:0}
+.song .title{font-family:'Amiri',serif;font-size:1.9rem;margin:.3rem 0 .2rem;color:var(--ivory)}
+.song .artist{margin:0 0 1.4rem;color:var(--mist)}
+.play{display:inline-block;padding:.75rem 2rem;border-radius:999px;background:var(--gold);color:#3a1d2c;text-decoration:none;font-weight:500;font-family:'Tajawal',sans-serif}
+.play:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
+
+.sec{max-width:38rem;margin:0 auto;padding:4rem 1.5rem 1rem}
+.sec h2{font-family:'Amiri',serif;font-weight:400;font-size:clamp(1.6rem,6vw,2.2rem);color:var(--gold);margin:0 0 2rem;text-align:center}
+.tl{position:relative;margin:0;padding:0 2.2rem 0 0;list-style:none}
+.tl::before{content:"";position:absolute;right:7px;top:.6rem;bottom:.6rem;width:1px;background:linear-gradient(var(--gold),rgba(236,208,154,.15))}
+.tl li{position:relative;margin-bottom:2.4rem}
+.tl li::before{content:"";position:absolute;right:-2.2rem;top:.75rem;width:15px;height:15px;border-radius:50%;background:var(--night);border:2px solid var(--gold)}
+.tl time{display:block;font-family:'Amiri',serif;font-size:1.5rem;color:var(--rose);line-height:1.6}
+.tl p{margin:.2rem 0 0;font-family:'Amiri',serif;font-size:1.25rem;line-height:2;color:#f3e4dc}
+.cnt{text-align:center;padding:4rem 1.25rem 2rem}
+.cnt p{font-family:'Amiri',serif;font-size:1.3rem;margin:0 0 1.6rem;color:var(--mist)}
+.nums{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;direction:rtl}
+.nums div{min-width:4.6rem;padding:.9rem .5rem .6rem;border:1px solid rgba(236,208,154,.4);border-radius:14px}
+.nums b{display:block;font-family:'Amiri',serif;font-size:2.1rem;line-height:1.3;color:var(--gold);font-weight:700}
+.nums span{font-size:.9rem;color:var(--mist)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;max-width:42rem;margin:0 auto;padding:3rem 1.25rem 1rem}
+.gal figure{margin:0;overflow:hidden;border-radius:14px;border:1px solid rgba(236,208,154,.35);min-height:0}
+.gal img{display:block;width:100%;height:100%;object-fit:cover}
+.g1{grid-row:span 2;aspect-ratio:3/4.3}.g1 img{object-position:center 35%}.g2 img{object-position:center 60%}.g3 img{object-position:center 25%}
+.song audio{display:none}
+.gal figure{position:relative}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:1.8rem .8rem .6rem;text-align:center;font-family:'Amiri',serif;font-size:1.05rem;line-height:1.6;color:var(--ivory);background:linear-gradient(transparent,rgba(27,16,37,.85))}
+.play{border:0;cursor:pointer;font-size:1.05rem}
+
+.start{margin-top:2.2rem;padding:.7rem 2.6rem;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold);font:500 1.05rem 'Tajawal',sans-serif;cursor:pointer;opacity:0;animation:in 1.4s 2.6s forwards}
+.start:hover{background:rgba(236,208,154,.12)}
+.start:focus-visible,#mus:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#mus{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid rgba(236,208,154,.5);background:rgba(27,16,37,.7);color:var(--gold);font-size:1.15rem;cursor:pointer;display:none}
+#mus.off{opacity:.55}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+#fx span{position:absolute;top:0;color:var(--rose);animation:rise linear infinite;will-change:transform}
+@keyframes rise{0%{transform:translate3d(0,105vh,0) rotate(0);opacity:0}10%{opacity:.5}90%{opacity:.5}100%{transform:translate3d(var(--sw),-12vh,0) rotate(40deg);opacity:0}}
+#rest.show{animation:in 1.6s forwards}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+footer{padding:2rem 1rem 3rem;text-align:center;color:var(--mist);font-family:'Amiri',serif;font-size:1.2rem;background:var(--plum)}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <p class="wish">كل سنة وانتي طيبة ي حبيبه قلبي</p>
+  <h1 class="name">سمسمتى</h1>
+  <p class="en">Happy Birthday</p>
+  <button class="start" id="start">ابدأي</button>
+</section>
+
+<div id="rest" hidden>
+<main class="letter">
+  <div class="rule"></div>
+  <p class="lead">كل سنة وانتي طيبة ي حبيبه قلبي  كل سنة وانتي أجمل وأحلى حاجة في حياتي كل سنة وانتي حبيبتي وصاحبتي ونصيبي الحلو اللي بدعي ربنا يفضل معايا العمر كله ❤️🥹</p>
+  <p>مش عارف أبدأ كلامي منين ولا أوصفلك قد إيه أنا مبسوط إن يوم زي ده جه اليوم اللي اتولدت فيه أجمل إنسانة دخلت حياتي وخليت ليها مكانة في قلبي محدش يقدر ياخدها. عايزك تعرفي إن وجودك في حياتي فرق معايا كتير، وإنك مش مجرد حبيبتى بالنسبالي انتي حد غالي أوي على قلبي وحد بتمنى أشوفه مبسوط وناجح ومرتاح طول عمره.</p>
+  <p>ي قلبي، أنا بتمنى من ربنا إن السنة الجديدة من عمرك تكون مليانة فرحة ونجاح وتحقيق لكل حاجة نفسك فيها وإن ربنا يبعد عنك أي زعل أو وجع، ويخلي ضحكتك منورة وشك دايماً. ونفسي أكون دايماً سبب في ضحكتك وفرحتك، وأكون الشخص اللي تلاقيه جنبك في كل وقت في الحلو قبل الصعب.</p>
+  <p>عارفة إيه أمنيتي إننا نفضل مع بعض، ونكبر سوا ونحقق أحلامنا سوا، وييجي يوم عيد ميلادك الجاي ونكون مع بعض قدام الناس كلها  وأكون أول واحد يقولك كل سنة وانتي طيبة وأنا جنبك ❤️</p>
+  <p>أنا يمكن مش بعرف أعبّر عن كل اللي جوايا بالكلام، بس صدقيني انتي غالية عندي أكتر من أي كلام ممكن يتقال وكل يوم بدعي ربنا يحفظك ليا ويكتب لنا الخير ويجمعنا في الحلال على خير.</p>
+  <p class="close">كل سنة وانتي حبيبتي وكل سنة وانتي أجمل حاجه ف حياتى، وكل سنة وانتي حبيبتى  اللي قلبي اختارها ❤️</p>
+</main>
+
+
+<section class="sec">
+  <h2>حكايتنا</h2>
+  <ol class="tl">
+    <li><time>7 أغسطس 2025</time><p>حسيت انى هموت و اعرف مين دى و لى اول مره ف حياتى حسيت أن عايزك حتى لو ب اى طريقه و طلع ميتينى عشان اعرفك</p></li>
+    <li><time>17 فبراير 2026</time><p>بس لحد مكلمتك يوم 17فبراير ست شهور عشان اكلمك بس ي مفتريه و ياريته انا ده اك فيك بس كنت ف قمه سعادتى بس ونا حاسس ان بكلمك كانت كفايه اوى عندى</p></li>
+    <li><time>7 نوفمبر 2026</time><p>اول مره نزلنا 7 نوفمبر لما نزلنا اول مره حسيت أن بجد عايزك و اتاكدت ميه مره أن بحبك عشان انتى ف الحقيقه احلا ميه مره من الشات جميله كده و فيكى كل حاجه حلوه ف الدنيا ربنا يخليكى ليا ي حياتى.</p></li>
+  </ol>
+</section>
+
+
+<div class="gal">
+  <figure class="g1"><figcaption>ضحكتك بتفرق في يومي</figcaption><img src="media/photo1.jpg" alt="سمسمتى"></figure>
+  <figure class="g2"><figcaption>حلوة حتى من غير ما تحاولي</figcaption><img src="media/photo2.jpg" alt="سمسمتى"></figure>
+  <figure class="g3"><figcaption>أحلى لحظة في يومي</figcaption><img src="media/photo3.jpg" alt="سمسمتى"></figure>
+</div>
+
+<main class="letter" style="padding-top:3rem">
+  <p class="lead" style="text-align:center">عيونك يا سمستي احلى حاجه في حياتي</p>
+  <p>أول ما شفتهم حسيت إن الدنيا وقفت، ولسه كل ما أبص فيهم بلاقي فيهم هدوء وأمان ودفا مش لاقيه في أي مكان تاني. عيونك مش بس حلوة، دي بتتكلم، وبتضحك قبل ما شفايفك تضحك. وضحكتك؟ دي أحلى حاجة ممكن أشوفها في يومي، بتنسيني أي تعب وأي زعل.</p>
+  <p>وجمالك مش بس في ملامحك، جمالك في روحك وطيبتك وطريقتك. أنا بصراحة مش عارف إيه اللي أحلى، شكلك ولا قلبك، لأنك في الاتنين مفيش زيك.</p>
+</main>
+
+<section class="gift">
+  <h2>وفي الآخر، فيه هدية ليكي</h2>
+  <p class="hint">افتحيها</p>
+  <button class="box" id="box" aria-label="افتحي الهدية">
+    <span class="base"></span><span class="lid"></span>
+  </button>
+  <div class="song" id="song" aria-live="polite">
+    <p class="tag">الأغنية دي ليكي</p>
+    <p class="title">مكاني الصح</p>
+    <p class="artist">تامر عاشور</p>
+    <button class="play" id="pl">وقّفيها</button>
+    <audio id="au" src="media/song1.mp3" preload="none" loop></audio>
+  </div>
+</section>
+
+<footer>Happy Birthday ي سمسمتى</footer>
+</div>
+<canvas id="c"></canvas>
+
+<script>
+(function(){
+  var box=document.getElementById('box'), song=document.getElementById('song'), cv=document.getElementById('c'), ctx=cv.getContext('2d');
+  function size(){cv.width=innerWidth;cv.height=innerHeight}
+  size(); addEventListener('resize',size);
+  var cols=['#e9a3b6','#ecd09a','#fbf1ea','#d46d8c'], bits=[];
+  function burst(){
+    var r=box.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+    for(var i=0;i<110;i++){
+      var a=Math.random()*Math.PI*2, s=3+Math.random()*7;
+      bits.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,w:5+Math.random()*6,h:3+Math.random()*4,c:cols[i%4],r:Math.random()*6,l:1});
+    }
+    tick();
+  }
+  function tick(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    bits=bits.filter(function(b){return b.l>0});
+    bits.forEach(function(b){
+      b.x+=b.vx;b.y+=b.vy;b.vy+=.22;b.vx*=.985;b.r+=.2;b.l-=.008;
+      ctx.save();ctx.globalAlpha=Math.max(b.l,0);ctx.translate(b.x,b.y);ctx.rotate(b.r);ctx.fillStyle=b.c;ctx.fillRect(-b.w/2,-b.h/2,b.w,b.h);ctx.restore();
+    });
+    if(bits.length) requestAnimationFrame(tick);
+  }
+  box.addEventListener('click',function(){
+    if(box.classList.contains('open'))return;
+    box.classList.add('open');
+    setTimeout(function(){song.classList.add('show');song.scrollIntoView({behavior:'smooth',block:'center'})},700);
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches) burst();
+  });
+  var au=document.getElementById('au'), pl=document.getElementById('pl');
+  function lab(){pl.textContent=au.paused?'شغّليها':'وقّفيها'}
+  pl.addEventListener('click',function(){au.paused?au.play():au.pause()});
+  au.addEventListener('play',lab);au.addEventListener('pause',lab);
+  box.addEventListener('click',function(){setTimeout(function(){var p=au.play();if(p&&p.catch)p.catch(function(){lab()})},300)});
+})();
+</script>
+<div id="fx" aria-hidden="true"></div>
+<button id="mus" aria-label="الموسيقى">♪</button>
+<audio id="bg" src="media/song2.mp3" loop preload="auto"></audio>
+<script>
+(function(){
+  var bg=document.getElementById('bg'),mus=document.getElementById('mus'),st=document.getElementById('start'),box=document.getElementById('box'),started=false,gift=false;
+  bg.volume=.5;
+  function setIcon(){mus.classList.toggle('off',bg.paused)}
+  function go(){if(started||gift)return;started=true;var p=bg.play();if(p&&p.catch)p.catch(function(){started=false});mus.style.display='block';setIcon()}
+  bg.addEventListener('play',setIcon);bg.addEventListener('pause',setIcon);
+  st.addEventListener('click',function(){go();var r=document.getElementById('rest');r.hidden=false;r.classList.add('show');st.style.visibility='hidden';setTimeout(function(){document.querySelector('.letter').scrollIntoView({behavior:'smooth'})},150)});
+  ['pointerdown','keydown'].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});
+  mus.addEventListener('click',function(e){e.stopPropagation();if(bg.paused){started=true;bg.play()}else{bg.pause()}});
+  box.addEventListener('click',function(){
+    gift=true;mus.style.display='none';
+    var v=bg.volume,iv=setInterval(function(){v-=.04;if(v<=0){clearInterval(iv);bg.pause()}else bg.volume=v},80);
+  });
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var fx=document.getElementById('fx'),g=['❤','🌹','🌸','💗','🌷','❤','🌸'];
+    for(var i=0;i<16;i++){var s=document.createElement('span');s.textContent=g[i%g.length];
+      s.style.left=(Math.random()*94)+'%';s.style.fontSize=(14+Math.random()*16)+'px';
+      s.style.animationDuration=(14+Math.random()*14)+'s';s.style.animationDelay=(-Math.random()*26)+'s';
+      s.style.setProperty('--sw',(Math.random()*60-30)+'px');fx.appendChild(s)}
+  }
+})();
+</script>
+</body>
+</html>
